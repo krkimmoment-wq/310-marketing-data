@@ -51,7 +51,7 @@ export default async function InsightsPage({
   const { cohort: cohortName } = await searchParams;
   const cohort = cohortName ?? (await getLatestCohortName());
   const sb = await createClient();
-  const { data: co } = await sb.from("cohorts").select("id, pre_open, class_start").eq("name", cohort).single();
+  const { data: co } = await sb.from("cohorts").select("id, pre_open, class_start, goal").eq("name", cohort).single();
 
   const [{ data: regs }, { data: yts }] = await Promise.all([
     sb.from("registrations").select("reg_date, payment, is_refund, is_transfer").eq("cohort_id", co?.id),
@@ -70,7 +70,8 @@ export default async function InsightsPage({
   const totalViews = (yts ?? []).reduce((s, v) => s + (v.views ?? 0), 0);
 
   // 코크핏
-  const TARGET = 150;
+  // 목표 인원은 기수 설정(cohorts.goal)에서 읽음 — 12/15 고침: 예전엔 150으로 고정돼 17기(목표 120)에도 150이 나왔음
+  const TARGET = co?.goal ?? 120;
   const todayKst = kstTodayStr();
   const yesterdayKst = new Date(Date.parse(todayKst) - 86400000).toISOString().slice(0, 10);
   const todayNew = real.filter((r) => r.reg_date === todayKst).length;

@@ -26,10 +26,22 @@ export async function getRegDaily(curName = "14기"): Promise<RegDaily> {
   const prev = (cohorts as Co[]).filter((c) => c.id !== cur.id && startOf(c) < startOf(cur)).sort((a, b) => startOf(b).localeCompare(startOf(a)))[0];
   if (!prev || !prev.class_start) return null;
 
-  const [{ data: regs }, { data: cd }] = await Promise.all([
+  const [{ data: regs }, { data: cdRaw }] = await Promise.all([
     sb.from("registrations").select("reg_date,payment,is_refund,is_transfer").eq("cohort_id", cur.id),
     sb.from("cohort_daily").select("date,new_count,refund_count").eq("cohort_id", prev.id),
   ]);
+  // 12/15 고침: cohort_daily(옛 집계 표)는 13·14기까지만 있어 15·16기가 직전 기수일 때 누적이 0명으로 나왔음.
+  // 집계 표가 비어 있으면 직전 기수의 등록 명단(registrations)을 같은 기준(입금완료·환불·기수이전 제외)으로 일별 집계해서 씀.
+  let cd = cdRaw;
+  if (!cd || cd.length === 0) {
+    const { data: prevRegs } = await sb.from("registrations").select("reg_date,payment,is_refund,is_transfer").eq("cohort_id", prev.id);
+    const byDate: Record<string, number> = {};
+    for (const r of prevRegs ?? []) {
+      if (r.payment !== "입금완료" || r.is_refund || r.is_transfer || !r.reg_date) continue;
+      byDate[r.reg_date] = (byDate[r.reg_date] ?? 0) + 1;
+    }
+    cd = Object.entries(byDate).map(([date, n]) => ({ date, new_count: n, refund_count: 0 }));
+  }
 
   const curBy: Record<number, number> = {};
   for (const r of regs ?? []) {
