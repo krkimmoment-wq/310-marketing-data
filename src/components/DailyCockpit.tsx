@@ -46,6 +46,7 @@ export default function DailyCockpit({ cohortName, channel, dDay, total, target,
       <div className="mb-4">
         <div className="flex items-end justify-between mb-1.5">
           <span className="font-hud text-3xl font-black text-cyan-300 jarvis-glow">{total}<span className="text-lg text-slate-400"> / {target}명</span></span>
+          <span className="ml-2 text-[10px] font-normal text-slate-400">현원 기준(입금완료−환불−기수이전)</span>
           <span className="text-sm text-slate-400 font-bold">{pct}%</span>
         </div>
         <div className="h-3 rounded-full bg-slate-800 overflow-hidden">
