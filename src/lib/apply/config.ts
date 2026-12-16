@@ -1,0 +1,21 @@
+// 신청 전용 페이지 설정 (초안) — 제목·일시는 정해지면 여기 두 줄만 채웁니다. 비밀값은 여기에 쓰지 않고 환경변수 이름만 정해 둡니다.
+export const APPLY = {
+  eventKey: "event-blank", // 신청 묶음 이름(명단 구분용). 정해지면 바꿈
+  title: "", // [공란] 특강·챌린지 제목
+  when: "", // [공란] 일시
+  how: "비밀 코칭룸 + (채널을 추가한 분께) 웰컴메시지",
+  cost: "무료",
+  coachingRoomUrl: process.env.NEXT_PUBLIC_COACHING_ROOM_URL ?? "", // 기존 비밀 코칭룸(L022·L023) 주소 — 비면 버튼을 숨김
+  channelAddUrl: process.env.NEXT_PUBLIC_KAKAO_CHANNEL_URL ?? "", // 카카오 채널 추가 주소 — 채널 연결 심사 뒤
+};
+
+// 환경변수 이름(값은 박민수 님이 Vercel/로컬에 직접 넣음. 없으면 해당 기능만 건너뜀)
+export const ENV_NAMES = {
+  restKey: "KAKAO_REST_API_KEY", // 카카오 로그인 REST 키
+  clientSecret: "KAKAO_CLIENT_SECRET", // (선택) 클라이언트 시크릿
+  redirectUri: "KAKAO_REDIRECT_URI", // 예: https://(새 주소)/api/kakao/callback
+  scopes: "KAKAO_SCOPES", // (선택) 동의 항목, 예: profile_nickname (이름·전화번호는 비즈 심사 뒤)
+  syncKey: "KAKAOSYNC_KEY", // 카카오싱크 메시지 발송 키(없으면 발송 건너뜀)
+} as const;
+
+export const kakaoReady = () => !!process.env[ENV_NAMES.restKey] && !!process.env[ENV_NAMES.redirectUri];

@@ -1,0 +1,48 @@
+// 카카오 동의 뒤 돌아오는 곳 — 코드 → 토큰 → 회원번호·닉네임 → 신청 저장 → 완료 화면. 어느 단계든 실패하면 /apply?error=… 로(거짓 완료 금지).
+import { NextResponse, type NextRequest } from "next/server";
+import { ENV_NAMES, APPLY, kakaoReady } from "@/lib/apply/config";
+import { createClient } from "@/lib/supabase/server";
+import { sendWelcome } from "@/lib/apply/kakaosync";
+
+const back = (req: NextRequest, e: string) => NextResponse.redirect(new URL(`/apply?error=${e}`, req.url));
+
+export async function GET(req: NextRequest) {
+  if (!kakaoReady()) return back(req, "setup");
+  const code = req.nextUrl.searchParams.get("code");
+  const state = req.nextUrl.searchParams.get("state");
+  if (!code) return back(req, "denied"); // 동의 취소 등
+  if (!state || state !== req.cookies.get("kakao_state")?.value) return back(req, "state");
+
+  const body = new URLSearchParams({
+    grant_type: "authorization_code",
+    client_id: process.env[ENV_NAMES.restKey]!,
+    redirect_uri: process.env[ENV_NAMES.redirectUri]!,
+    code,
+  });
+  const secret = process.env[ENV_NAMES.clientSecret];
+  if (secret) body.set("client_secret", secret);
+  const tr = await fetch("https://kauth.kakao.com/oauth/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" },
+    body,
+  });
+  if (!tr.ok) return back(req, "token");
+  const { access_token } = (await tr.json()) as { access_token?: string };
+  if (!access_token) return back(req, "token");
+
+  const ur = await fetch("https://kapi.kakao.com/v2/user/me", { headers: { Authorization: `Bearer ${access_token}` } });
+  if (!ur.ok) return back(req, "profile");
+  const me = (await ur.json()) as { id?: number; kakao_account?: { profile?: { nickname?: string } } };
+  if (!me.id) return back(req, "profile");
+
+  const sb = await createClient();
+  const { error } = await sb.from("apply_signups").upsert(
+    { event_key: APPLY.eventKey, kakao_id: String(me.id), nickname: me.kakao_account?.profile?.nickname ?? null },
+    { onConflict: "event_key,kakao_id", ignoreDuplicates: true },
+  );
+  if (error) return back(req, "save"); // 표가 아직 없거나 저장 실패 → 완료로 속이지 않음
+  await sendWelcome(String(me.id)); // 키 없으면 건너뜀
+  const res = NextResponse.redirect(new URL("/apply/done", req.url));
+  res.cookies.delete("kakao_state");
+  return res;
+}
