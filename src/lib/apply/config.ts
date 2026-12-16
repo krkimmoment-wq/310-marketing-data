@@ -6,7 +6,8 @@ export const APPLY = {
   retention: "", // [공란] 개인정보 보관 기간 — 정해지면 채움
   how: "비밀 코칭룸 + (채널을 추가한 분께) 웰컴메시지",
   cost: "무료",
-  coachingRoomUrl: process.env.NEXT_PUBLIC_COACHING_ROOM_URL ?? "", // 기존 비밀 코칭룸(L022·L023) 주소 — 비면 버튼을 숨김
+  // 기존 비밀 코칭룸 주소: 비틀리 L023(코칭룸2)이 지금 운영 중인 방(open.kakao.com/o/guCd1JXi)으로 감. 환경변수가 있으면 그것이 우선. 새 방은 만들지 않음.
+  coachingRoomUrl: process.env.NEXT_PUBLIC_COACHING_ROOM_URL || "https://bit.ly/3VNvvDl",
   channelAddUrl: process.env.NEXT_PUBLIC_KAKAO_CHANNEL_URL ?? "", // 카카오 채널 추가 주소 — 채널 연결 심사 뒤
 };
 
