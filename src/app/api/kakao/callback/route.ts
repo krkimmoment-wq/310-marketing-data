@@ -1,7 +1,8 @@
 // 카카오 동의 뒤 돌아오는 곳 — 코드 → 토큰 → 회원번호·닉네임 → 신청 저장 → 완료 화면. 어느 단계든 실패하면 /apply?error=… 로(거짓 완료 금지).
 import { NextResponse, type NextRequest } from "next/server";
 import { ENV_NAMES, APPLY, kakaoReady } from "@/lib/apply/config";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/apply/admin";
+import { issueTicket, TICKET_COOKIE, ticketMaxAge } from "@/lib/apply/ticket";
 import { sendWelcome } from "@/lib/apply/kakaosync";
 
 const back = (req: NextRequest, e: string) => NextResponse.redirect(new URL(`/apply?error=${e}`, req.url));
@@ -35,7 +36,9 @@ export async function GET(req: NextRequest) {
   const me = (await ur.json()) as { id?: number; kakao_account?: { profile?: { nickname?: string } } };
   if (!me.id) return back(req, "profile");
 
-  const sb = await createClient();
+  const sb = createAdminClient(); // 서버 전용 키 — 없으면 저장 못 함(신청자 표는 익명 쓰기 금지)
+  const ticket = issueTicket();
+  if (!sb || !ticket) return back(req, "setup");
   const { error } = await sb.from("apply_signups").upsert(
     { event_key: APPLY.eventKey, kakao_id: String(me.id), nickname: me.kakao_account?.profile?.nickname ?? null },
     { onConflict: "event_key,kakao_id", ignoreDuplicates: true },
@@ -44,5 +47,6 @@ export async function GET(req: NextRequest) {
   await sendWelcome(String(me.id)); // 키 없으면 건너뜀
   const res = NextResponse.redirect(new URL("/apply/done", req.url));
   res.cookies.delete("kakao_state");
+  res.cookies.set(TICKET_COOKIE, ticket, { httpOnly: true, secure: true, sameSite: "lax", maxAge: ticketMaxAge, path: "/" });
   return res;
 }

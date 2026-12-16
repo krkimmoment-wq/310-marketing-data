@@ -3,6 +3,7 @@ export const APPLY = {
   eventKey: "event-blank", // 신청 묶음 이름(명단 구분용). 정해지면 바꿈
   title: "", // [공란] 특강·챌린지 제목
   when: "", // [공란] 일시
+  retention: "", // [공란] 개인정보 보관 기간 — 정해지면 채움
   how: "비밀 코칭룸 + (채널을 추가한 분께) 웰컴메시지",
   cost: "무료",
   coachingRoomUrl: process.env.NEXT_PUBLIC_COACHING_ROOM_URL ?? "", // 기존 비밀 코칭룸(L022·L023) 주소 — 비면 버튼을 숨김
@@ -16,6 +17,8 @@ export const ENV_NAMES = {
   redirectUri: "KAKAO_REDIRECT_URI", // 예: https://(새 주소)/api/kakao/callback
   scopes: "KAKAO_SCOPES", // (선택) 동의 항목, 예: profile_nickname (이름·전화번호는 비즈 심사 뒤)
   syncKey: "KAKAOSYNC_KEY", // 카카오싱크 메시지 발송 키(없으면 발송 건너뜀)
+  dbServerKey: "SUPABASE_SERVICE_ROLE_KEY", // 신청 저장 전용 서버 키(브라우저 노출 금지)
+  cookieSecret: "APPLY_COOKIE_SECRET", // 완료 화면 확인 쿠키 서명용 임의 문자열
 } as const;
 
 export const kakaoReady = () => !!process.env[ENV_NAMES.restKey] && !!process.env[ENV_NAMES.redirectUri];
