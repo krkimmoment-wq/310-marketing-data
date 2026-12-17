@@ -33,14 +33,14 @@ export async function GET(req: NextRequest) {
 
   const ur = await fetch("https://kapi.kakao.com/v2/user/me", { headers: { Authorization: `Bearer ${access_token}` } });
   if (!ur.ok) return back(req, "profile");
-  const me = (await ur.json()) as { id?: number; kakao_account?: { profile?: { nickname?: string } } };
+  const me = (await ur.json()) as { id?: number; kakao_account?: { name?: string; phone_number?: string; profile?: { nickname?: string } } };
   if (!me.id) return back(req, "profile");
 
   const sb = createAdminClient(); // 서버 전용 키 — 없으면 저장 못 함(신청자 표는 익명 쓰기 금지)
   const ticket = issueTicket();
   if (!sb || !ticket) return back(req, "setup");
   const { error } = await sb.from("apply_signups").upsert(
-    { event_key: APPLY.eventKey, kakao_id: String(me.id), nickname: me.kakao_account?.profile?.nickname ?? null },
+    { event_key: APPLY.eventKey, kakao_id: String(me.id), nickname: me.kakao_account?.profile?.nickname ?? null, name: me.kakao_account?.name ?? null, phone_number: me.kakao_account?.phone_number ?? null },
     { onConflict: "event_key,kakao_id", ignoreDuplicates: true },
   );
   if (error) return back(req, "save"); // 표가 아직 없거나 저장 실패 → 완료로 속이지 않음
