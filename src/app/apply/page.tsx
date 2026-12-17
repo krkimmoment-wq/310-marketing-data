@@ -40,7 +40,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
         </dl>
         <p className="text-sm text-neutral-600">가입 양식을 따로 쓰지 않고 카카오 버튼 한 번이면 신청이 끝나요.</p>
         <p className="mt-3 text-xs leading-relaxed text-neutral-500">
-          받는 정보: 카카오 회원번호·닉네임(심사 뒤 이름·전화번호) · 보관 기간: {APPLY.retention || <Blank>[공란]</Blank>}
+          받는 정보: 이름·전화번호 · 보관 기간: {APPLY.retention || <Blank>[공란]</Blank>}
         </p>
         {msg && (
           <p role="alert" className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">

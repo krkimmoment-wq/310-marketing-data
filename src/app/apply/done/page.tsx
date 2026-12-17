@@ -22,7 +22,7 @@ export default async function ApplyDone() {
         {/* 캘린더 파일(.ics)은 일시가 정해진 뒤에 만듦 — 지금은 닫힌 버튼 */}
         <div className={`${btn} bg-white text-neutral-400`}>📅 캘린더에 넣기 — 일시가 정해지면 열려요</div>
         {APPLY.coachingRoomUrl && (
-          <a className={btn} href={APPLY.coachingRoomUrl} rel="noopener">💬 비밀 코칭룸 입장 (사전 안내)</a>
+          <a className={btn} href={APPLY.coachingRoomUrl} rel="noopener">💬 라이브 대기방 입장하기</a>
         )}
         {APPLY.channelAddUrl ? (
           <a className={`${btn} border-0 bg-[#FEE500] font-bold`} href={APPLY.channelAddUrl} rel="noopener">채널 추가하기 (웰컴메시지 1통, 무료)</a>
