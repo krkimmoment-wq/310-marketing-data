@@ -18,7 +18,7 @@ const FONT = [
 
 const COPY: Record<TicketState, { title: string; sub: string }> = {
   sent: { title: "카톡으로 안내를 보냈어요", sub: "메시지 속 버튼으로 대기방에 들어와 주세요" },
-  saved: { title: "신청이 완료됐어요", sub: "아래 버튼을 눌러 라이브 대기방에 먼저 들어와 주세요" },
+  saved: { title: "신청이 완료됐어요", sub: "아래 버튼으로 대기방에 먼저 들어와 주세요" },
   again: { title: "이미 신청되어 있어요", sub: "아래 버튼을 눌러 라이브 대기방에 들어와 주세요" },
 };
 
