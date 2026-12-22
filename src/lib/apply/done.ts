@@ -6,8 +6,8 @@ import type { TicketState } from "@/lib/apply/ticket";
 
 const COPY: Record<TicketState, { title: string; sub: string }> = {
   sent: { title: "신청이 완료됐어요", sub: "카톡으로 안내를 보냈어요.<br>라이브 대기방에 먼저 들어와 주세요." },
-  saved: { title: "신청이 완료됐어요", sub: "입장 방법은 대기방에서 알려 드려요.<br>지금 먼저 들어와 주세요." },
-  again: { title: "이미 신청되어 있어요", sub: "입장 방법은 대기방에서 알려 드려요.<br>아직이라면 지금 들어와 주세요." },
+  saved: { title: "신청이 완료됐어요", sub: "입장 방법은 대기방에 올려 둘게요.<br>지금 먼저 들어와 주세요." },
+  again: { title: "이미 신청되어 있어요", sub: "입장 방법은 대기방에 올려 둘게요.<br>아직이라면 지금 들어와 주세요." },
 };
 
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -44,7 +44,7 @@ export function doneDialog(state: TicketState, origin: string, inKakaoTalk: bool
   <a class="go" href="${attr(APPLY.coachingRoomUrl)}" rel="noopener">라이브 대기방 입장하기</a>
   <div class="when">
     <b>1월 4일(월) ${APPLY.time}</b>
-    <p>캘린더에 넣어 두면 잊지 않아요.<br>휴대폰 캘린더는 ${APPLY.calendar.alarmMinutes}분 전에 알려 줘요.</p>
+    <p>잊지 않게 캘린더에 넣어 두세요.<br>휴대폰 캘린더는 ${APPLY.calendar.alarmMinutes}분 전에 알려 줘요.</p>
     <div class="two"><a href="${attr(googleCalendarUrl())}" target="_blank" rel="noopener">구글 캘린더</a><a class="p" href="${attr(phone)}">휴대폰 캘린더</a></div>
   </div>
 </dialog>
