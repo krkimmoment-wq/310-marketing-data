@@ -33,8 +33,8 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
         <div aria-label="사진 자리" className="mt-3 h-36 w-full rounded-xl bg-neutral-300" />
 
         <div className="mt-3 rounded-xl bg-[#D6E8FF] px-4 py-4 text-center">
-          <div className="text-[22px] font-black">2027년 1월 4일(월)</div>
-          <div className="mt-1 text-[17px]">시간 추후 안내</div>
+          <div className="text-[22px] font-black">{APPLY.date}</div>
+          <div className="mt-1 text-[17px]">{APPLY.time} 시작</div>
           <div className="text-[17px]">온라인 · 무료</div>
         </div>
 

@@ -2,7 +2,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ENV_NAMES, APPLY, kakaoReady } from "@/lib/apply/config";
 import { createAdminClient } from "@/lib/apply/admin";
-import { issueTicket, TICKET_COOKIE, ticketMaxAge } from "@/lib/apply/ticket";
+import { issueTicket, TICKET_COOKIE, ticketMaxAge, ticketReady } from "@/lib/apply/ticket";
 import { sendWelcome } from "@/lib/apply/kakaosync";
 
 const back = (req: NextRequest, e: string) => NextResponse.redirect(new URL(`/apply?error=${e}`, req.url));
@@ -37,14 +37,17 @@ export async function GET(req: NextRequest) {
   if (!me.id) return back(req, "profile");
 
   const sb = createAdminClient(); // 서버 전용 키 — 없으면 저장 못 함(신청자 표는 익명 쓰기 금지)
-  const ticket = issueTicket();
-  if (!sb || !ticket) return back(req, "setup");
-  const { error } = await sb.from("apply_signups").upsert(
-    { event_key: APPLY.eventKey, kakao_id: String(me.id), nickname: me.kakao_account?.profile?.nickname ?? null, name: me.kakao_account?.name ?? null, phone_number: me.kakao_account?.phone_number ?? null },
+  if (!sb || !ticketReady()) return back(req, "setup");
+  const name = me.kakao_account?.name ?? null;
+  const { data, error } = await sb.from("apply_signups").upsert(
+    { event_key: APPLY.eventKey, kakao_id: String(me.id), nickname: me.kakao_account?.profile?.nickname ?? null, name, phone_number: me.kakao_account?.phone_number ?? null },
     { onConflict: "event_key,kakao_id", ignoreDuplicates: true },
-  );
+  ).select("id"); // 새로 저장된 줄만 돌아옴 → 이미 신청한 분에게 메시지가 두 번 나가지 않음
   if (error) return back(req, "save"); // 표가 아직 없거나 저장 실패 → 완료로 속이지 않음
-  await sendWelcome(String(me.id)); // 키 없으면 건너뜀
+  const isNew = (data?.length ?? 0) > 0;
+  const sent = isNew ? await sendWelcome(String(me.id), name) : "skipped"; // 발송이 안 돼도 신청은 완료
+  const ticket = issueTicket(!isNew ? "again" : sent === "sent" ? "sent" : "saved");
+  if (!ticket) return back(req, "setup");
   const res = NextResponse.redirect(new URL("/apply/done", req.url));
   res.cookies.delete("kakao_state");
   res.cookies.set(TICKET_COOKIE, ticket, { httpOnly: true, secure: true, sameSite: "lax", maxAge: ticketMaxAge, path: "/" });

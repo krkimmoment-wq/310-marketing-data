@@ -7,20 +7,26 @@ const MAX_AGE_SEC = 3600;
 const secret = () => process.env.APPLY_COOKIE_SECRET ?? "";
 const mac = (payload: string) => createHmac("sha256", secret()).update(payload).digest("hex");
 
-export function issueTicket(): string | null {
+// 확인표에 담는 상태: sent=카톡 안내 발송됨, saved=신청만 저장됨(발송 안 함·실패), again=이미 신청한 분
+export type TicketState = "sent" | "saved" | "again";
+
+export const ticketReady = () => !!secret();
+
+export function issueTicket(state: TicketState): string | null {
   if (!secret()) return null;
-  const payload = String(Math.floor(Date.now() / 1000));
+  const payload = `${Math.floor(Date.now() / 1000)}-${state}`;
   return `${payload}.${mac(payload)}`;
 }
 
-export function verifyTicket(value: string | undefined): boolean {
-  if (!value || !secret()) return false;
+export function readTicket(value: string | undefined): TicketState | null {
+  if (!value || !secret()) return null;
   const [payload, sig] = value.split(".");
-  if (!payload || !sig || !/^\d+$/.test(payload)) return false;
+  const m = /^(\d+)-(sent|saved|again)$/.exec(payload ?? "");
+  if (!m || !sig) return null;
   const a = Buffer.from(sig, "hex");
   const b = Buffer.from(mac(payload), "hex");
-  if (a.length !== b.length || !timingSafeEqual(a, b)) return false;
-  return Date.now() / 1000 - Number(payload) <= MAX_AGE_SEC;
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  return Date.now() / 1000 - Number(m[1]) <= MAX_AGE_SEC ? (m[2] as TicketState) : null;
 }
 
 export const ticketMaxAge = MAX_AGE_SEC;
