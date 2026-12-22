@@ -1,0 +1,24 @@
+// 신청 화면(/apply) — 라이브 신청 페이지 최종 1안(영상기법판)을 그대로 내보냄. 화면 글자는 landing.ts(자동 생성)에 있음.
+import { NextResponse, type NextRequest } from "next/server";
+import { LANDING_HTML } from "@/lib/apply/landing";
+
+const RETRY = "카카오 연결이 잘 안 됐어요. 한 번 더 눌러 주세요.";
+const ERR: Record<string, string> = {
+  setup: "신청 준비 중입니다. 잠시 뒤에 다시 눌러 주세요.",
+  denied: "카카오 동의를 취소하셨어요. 다시 신청하려면 아래 버튼을 눌러 주세요.",
+  state: "신청 시간이 지났어요. 아래 버튼을 다시 눌러 주세요.",
+  save: "신청 저장 준비 중입니다. 잠시 뒤에 다시 눌러 주세요.",
+};
+
+const html = (body: string, status = 200) =>
+  new NextResponse(body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+
+export function GET(req: NextRequest) {
+  // 제목·선물이 [공란]인 채로 실제 주소에서 열리는 일 막기(내 PC와 미리보기에서는 그대로 보임)
+  if (process.env.VERCEL_ENV === "production" && LANDING_HTML.includes("[공란"))
+    return html('<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>준비 중</title><p style="font:20px/1.6 sans-serif;text-align:center;margin-top:30vh">신청 페이지를 준비하고 있어요.</p></html>', 503);
+  const error = req.nextUrl.searchParams.get("error");
+  // 주소에 적힌 글자를 그대로 화면에 넣지 않고, 정해 둔 문장만 보여 줌
+  const msg = error ? (Object.hasOwn(ERR, error) ? ERR[error] : RETRY) : "";
+  return html(LANDING_HTML.replace("<!--알림-->", msg ? `<p class="err" role="alert">${msg}</p>` : ""));
+}

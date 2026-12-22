@@ -1,4 +1,4 @@
-// 카카오 동의 뒤 돌아오는 곳 — 코드 → 토큰 → 회원번호·닉네임 → 신청 저장 → 완료 화면. 어느 단계든 실패하면 /apply?error=… 로(거짓 완료 금지).
+// 카카오 동의 뒤 돌아오는 곳 — 코드 → 토큰 → 회원번호·이름·전화번호 → 신청 저장 → 완료 화면. 어느 단계든 실패하면 /apply?error=… 로(거짓 완료 금지).
 import { NextResponse, type NextRequest } from "next/server";
 import { ENV_NAMES, APPLY, kakaoReady } from "@/lib/apply/config";
 import { createAdminClient } from "@/lib/apply/admin";
@@ -31,16 +31,18 @@ export async function GET(req: NextRequest) {
   const { access_token } = (await tr.json()) as { access_token?: string };
   if (!access_token) return back(req, "token");
 
-  const ur = await fetch("https://kapi.kakao.com/v2/user/me", { headers: { Authorization: `Bearer ${access_token}` } });
+  // 앱은 생일·출생연도도 필수 동의지만(momentfit.net과 같은 앱) 신청에는 쓰지 않으므로 이름·전화번호만 요청함
+  const fields = encodeURIComponent(JSON.stringify(["kakao_account.name", "kakao_account.phone_number"]));
+  const ur = await fetch(`https://kapi.kakao.com/v2/user/me?property_keys=${fields}`, { headers: { Authorization: `Bearer ${access_token}` } });
   if (!ur.ok) return back(req, "profile");
-  const me = (await ur.json()) as { id?: number; kakao_account?: { name?: string; phone_number?: string; profile?: { nickname?: string } } };
+  const me = (await ur.json()) as { id?: number; kakao_account?: { name?: string; phone_number?: string } };
   if (!me.id) return back(req, "profile");
 
   const sb = createAdminClient(); // 서버 전용 키 — 없으면 저장 못 함(신청자 표는 익명 쓰기 금지)
   if (!sb || !ticketReady()) return back(req, "setup");
   const name = me.kakao_account?.name ?? null;
   const { data, error } = await sb.from("apply_signups").upsert(
-    { event_key: APPLY.eventKey, kakao_id: String(me.id), nickname: me.kakao_account?.profile?.nickname ?? null, name, phone_number: me.kakao_account?.phone_number ?? null },
+    { event_key: APPLY.eventKey, kakao_id: String(me.id), name, phone_number: me.kakao_account?.phone_number ?? null },
     { onConflict: "event_key,kakao_id", ignoreDuplicates: true },
   ).select("id"); // 새로 저장된 줄만 돌아옴 → 이미 신청한 분에게 메시지가 두 번 나가지 않음
   if (error) return back(req, "save"); // 표가 아직 없거나 저장 실패 → 완료로 속이지 않음

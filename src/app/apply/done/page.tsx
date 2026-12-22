@@ -8,8 +8,16 @@ import { readTicket, TICKET_COOKIE, type TicketState } from "@/lib/apply/ticket"
 export const metadata = { title: "신청 완료 | 310 DIET CLASS" };
 export const dynamic = "force-dynamic";
 
+const FONT = [
+  [400, "4Regular"],
+  [700, "7Bold"],
+  [900, "8ExtraBold"],
+]
+  .map(([w, f]) => `@font-face{font-family:ApplyP;font-weight:${w};font-display:swap;src:url(/apply-live/Paperlogy-${f}.ttf)}`)
+  .join("");
+
 const COPY: Record<TicketState, { title: string; sub: string }> = {
-  sent: { title: "카톡으로 안내를 보냈어요", sub: "카톡에서 「라이브 대기방 입장하기」를 눌러 주세요" },
+  sent: { title: "카톡으로 안내를 보냈어요", sub: "메시지 속 버튼으로 대기방에 들어와 주세요" },
   saved: { title: "신청이 완료됐어요", sub: "아래 버튼을 눌러 라이브 대기방에 먼저 들어와 주세요" },
   again: { title: "이미 신청되어 있어요", sub: "아래 버튼을 눌러 라이브 대기방에 들어와 주세요" },
 };
@@ -20,7 +28,9 @@ export default async function ApplyDone() {
   if (!state) redirect("/apply");
   const c = COPY[state];
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-[#FDFAF4] px-5 py-10 text-center text-[#0F1F3D]" style={{ fontFamily: "system-ui, 'Noto Sans KR', sans-serif" }}>
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-[#FDFAF4] px-5 py-10 text-center break-keep text-[#0F1F3D]" style={{ fontFamily: "ApplyP, system-ui, 'Noto Sans KR', sans-serif" }}>
+      {/* 신청 화면과 같은 글꼴 */}
+      <style>{FONT}</style>
       <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-[#BFDDFF]">
         <svg width="50" height="50" viewBox="0 0 56 56" aria-hidden>
           <path d="M10 29l13 13L46 14" fill="none" stroke="#184A9F" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
@@ -34,9 +44,15 @@ export default async function ApplyDone() {
           <section aria-label="카톡 안내 미리보기" className="mt-7 rounded-2xl bg-[#D6E8FF] p-4 text-left">
             <div className="mb-2 text-[15px] font-bold text-[#184A9F]">이렇게 도착해요</div>
             <div className="rounded-xl bg-white p-4 text-[17px] leading-relaxed">
-              <p className="font-bold">{APPLY.title} 신청이 완료됐어요 :)</p>
+              <p className="font-bold">
+                {APPLY.title}
+                <br />
+                신청이 완료됐어요 :)
+              </p>
               <p className="mt-3">
-                📅 {APPLY.date} {APPLY.time}
+                📅 {APPLY.date}
+                <br />
+                {APPLY.time}
               </p>
               <p className="mt-3">라이브 입장 방법은 라이브 대기방에서 미리 알려 드려요.</p>
               <div aria-hidden className="mt-4 rounded-lg bg-neutral-100 py-3 text-center font-bold">라이브 대기방 입장하기</div>
