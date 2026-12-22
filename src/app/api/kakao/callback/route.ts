@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
   const sent = isNew ? await sendWelcome(String(me.id), name) : "skipped"; // 발송이 안 돼도 신청은 완료
   const ticket = issueTicket(!isNew ? "again" : sent === "sent" ? "sent" : "saved");
   if (!ticket) return back(req, "setup");
-  const res = NextResponse.redirect(new URL("/apply/done", req.url));
+  const res = NextResponse.redirect(new URL("/apply?done=1", req.url)); // 신청 페이지 위에 완료 창이 뜸
   res.cookies.delete("kakao_state");
   res.cookies.set(TICKET_COOKIE, ticket, { httpOnly: true, secure: true, sameSite: "lax", maxAge: ticketMaxAge, path: "/" });
   return res;

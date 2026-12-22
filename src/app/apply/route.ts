@@ -1,6 +1,8 @@
 // 신청 화면(/apply) — 라이브 신청 페이지 최종 1안(영상기법판)을 그대로 내보냄. 화면 글자는 landing.ts(자동 생성)에 있음.
 import { NextResponse, type NextRequest } from "next/server";
+import { doneDialog } from "@/lib/apply/done";
 import { LANDING_HTML } from "@/lib/apply/landing";
+import { readTicket, TICKET_COOKIE } from "@/lib/apply/ticket";
 
 const RETRY = "카카오 연결이 잘 안 됐어요. 한 번 더 눌러 주세요.";
 const ERR: Record<string, string> = {
@@ -20,5 +22,8 @@ export function GET(req: NextRequest) {
   const error = req.nextUrl.searchParams.get("error");
   // 주소에 적힌 글자를 그대로 화면에 넣지 않고, 정해 둔 문장만 보여 줌
   const msg = error ? (Object.hasOwn(ERR, error) ? ERR[error] : RETRY) : "";
-  return html(LANDING_HTML.replace("<!--알림-->", msg ? `<p class="err" role="alert">${msg}</p>` : ""));
+  // 완료 창은 저장에 성공했을 때 받은 서명 쿠키가 있을 때만(주소만 적어서는 안 뜸)
+  const state = req.nextUrl.searchParams.has("done") ? readTicket(req.cookies.get(TICKET_COOKIE)?.value) : null;
+  const dialog = state ? doneDialog(state, req.nextUrl.origin, /KAKAOTALK/i.test(req.headers.get("user-agent") ?? "")) : "";
+  return html(LANDING_HTML.replace("<!--알림-->", msg ? `<p class="err" role="alert">${msg}</p>` : "").replace("</body>", () => `${dialog}</body>`));
 }
