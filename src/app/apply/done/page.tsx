@@ -44,17 +44,14 @@ export default async function ApplyDone() {
           <section aria-label="카톡 안내 미리보기" className="mt-7 rounded-2xl bg-[#D6E8FF] p-4 text-left">
             <div className="mb-2 text-[15px] font-bold text-[#184A9F]">이렇게 도착해요</div>
             <div className="rounded-xl bg-white p-4 text-[17px] leading-relaxed">
-              <p className="font-bold">
-                {APPLY.title}
-                <br />
-                신청이 완료됐어요 :)
-              </p>
+              {/* 템플릿 140089 원문과 같은 글. 템플릿이 바뀌면 여기도 바꿀 것 */}
+              <p className="font-bold">안녕하세요, ○○○님! {APPLY.title} 신청이 완료됐어요 :)</p>
               <p className="mt-3">
-                📅 {APPLY.date}
-                <br />
-                {APPLY.time}
+                📅 {APPLY.date} {APPLY.time}
               </p>
-              <p className="mt-3">라이브 입장 방법은 라이브 대기방에서 미리 알려 드려요.</p>
+              <p className="mt-3">라이브 입장 방법은 라이브 대기방에서 미리 알려 드려요. 아래 버튼을 눌러 먼저 들어와 주세요.</p>
+              <p className="mt-3">그럼 1월 4일에 뵐게요! 😊</p>
+              <p className="mt-3 text-[15px] text-neutral-600">※ 라이브를 신청하신 분께만 보내 드리는 안내예요.</p>
               <div aria-hidden className="mt-4 rounded-lg bg-neutral-100 py-3 text-center font-bold">라이브 대기방 입장하기</div>
             </div>
           </section>
