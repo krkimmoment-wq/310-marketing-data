@@ -8,9 +8,9 @@ export const APPLY = {
   calendar: { start: "2027-01-04T19:30:00+09:00", end: "2027-01-04T22:30:00+09:00", alarmMinutes: 30 },
   retention: "", // [공란] 개인정보 보관 기간 — 정해지면 채움
   cost: "무료",
-  // 기존 비밀 코칭룸 주소: 비틀리 L023(코칭룸2)이 지금 운영 중인 방(open.kakao.com/o/guCd1JXi)으로 감. 환경변수가 있으면 그것이 우선. 새 방은 만들지 않음.
-  coachingRoomUrl: process.env.NEXT_PUBLIC_COACHING_ROOM_URL || "https://bit.ly/3VNvvDl",
-  channelAddUrl: process.env.NEXT_PUBLIC_KAKAO_CHANNEL_URL ?? "", // 카카오 채널 추가 주소 — 채널 연결 심사 뒤
+  channelName: "모멘트핏 록코치",
+  // 라이브 주소를 받을 카카오톡 채널(@momentfit_rok) 추가 주소. 라이브 주소는 신청한 분께만 이 채널로 보냄(12/28 박민수 님)
+  channelAddUrl: "https://pf.kakao.com/_NGtpG/friend",
 };
 
 // 환경변수 이름(값은 박민수 님이 Vercel/로컬에 직접 넣음. 없으면 해당 기능만 건너뜀)

@@ -1,4 +1,4 @@
-// 신청 화면(/apply) — 라이브 신청 페이지 최종 1안(영상기법판)을 그대로 내보냄. 화면 글자는 landing.ts(자동 생성)에 있음.
+// 신청 화면(/apply) — 라이브 신청 페이지 B안(12/28 박민수 님 선택)을 그대로 내보냄. 화면 글자는 landing.ts(자동 생성)에 있음.
 import { NextResponse, type NextRequest } from "next/server";
 import { doneDialog } from "@/lib/apply/done";
 import { LANDING_HTML } from "@/lib/apply/landing";
@@ -8,12 +8,13 @@ const RETRY = "카카오 연결이 잘 안 됐어요. 한 번 더 눌러 주세�
 const ERR: Record<string, string> = {
   setup: "신청 준비 중입니다. 잠시 뒤에 다시 눌러 주세요.",
   denied: "카카오 동의를 취소하셨어요. 다시 신청하려면 아래 버튼을 눌러 주세요.",
-  state: "신청 시간이 지났어요. 아래 버튼을 다시 눌러 주세요.",
+  state: "로그인 시간이 지났어요. 아래 버튼을 다시 눌러 주세요.",
   save: "신청 저장 준비 중입니다. 잠시 뒤에 다시 눌러 주세요.",
 };
 
+// 신청 주소는 코칭룸 안에서만 돌리므로 검색에 안 나오게 함(noindex)
 const html = (body: string, status = 200) =>
-  new NextResponse(body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  new NextResponse(body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 
 export function GET(req: NextRequest) {
   // 제목·선물이 [공란]인 채로 실제 주소에서 열리는 일 막기(내 PC와 미리보기에서는 그대로 보임)
