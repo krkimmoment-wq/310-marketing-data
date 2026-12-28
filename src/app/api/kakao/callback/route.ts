@@ -5,6 +5,9 @@ import { createAdminClient } from "@/lib/apply/admin";
 import { issueTicket, TICKET_COOKIE, ticketMaxAge, ticketReady } from "@/lib/apply/ticket";
 import { sendWelcome } from "@/lib/apply/kakaosync";
 
+// 카카오가 응답하지 않거나 연결이 끊기면 null → 서버 오류 화면 대신 안내 글로 돌려보냄
+const callKakao = (url: string, init: RequestInit) => fetch(url, { ...init, signal: AbortSignal.timeout(8000) }).catch(() => null);
+
 const back = (req: NextRequest, e: string) => NextResponse.redirect(new URL(`/apply?error=${e}`, req.url));
 
 export async function GET(req: NextRequest) {
@@ -22,19 +25,19 @@ export async function GET(req: NextRequest) {
   });
   const secret = process.env[ENV_NAMES.clientSecret];
   if (secret) body.set("client_secret", secret);
-  const tr = await fetch("https://kauth.kakao.com/oauth/token", {
+  const tr = await callKakao("https://kauth.kakao.com/oauth/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" },
     body,
   });
-  if (!tr.ok) return back(req, "token");
+  if (!tr?.ok) return back(req, "token");
   const { access_token } = (await tr.json()) as { access_token?: string };
   if (!access_token) return back(req, "token");
 
   // 앱은 생일·출생연도도 필수 동의지만(momentfit.net과 같은 앱) 신청에는 쓰지 않으므로 이름·전화번호만 요청함
   const fields = encodeURIComponent(JSON.stringify(["kakao_account.name", "kakao_account.phone_number"]));
-  const ur = await fetch(`https://kapi.kakao.com/v2/user/me?property_keys=${fields}`, { headers: { Authorization: `Bearer ${access_token}` } });
-  if (!ur.ok) return back(req, "profile");
+  const ur = await callKakao(`https://kapi.kakao.com/v2/user/me?property_keys=${fields}`, { headers: { Authorization: `Bearer ${access_token}` } });
+  if (!ur?.ok) return back(req, "profile");
   const me = (await ur.json()) as { id?: number; kakao_account?: { name?: string; phone_number?: string } };
   if (!me.id) return back(req, "profile");
 
