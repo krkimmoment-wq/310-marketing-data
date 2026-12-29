@@ -1,4 +1,4 @@
-// 휴대폰 캘린더 파일 — 완료 창의 「휴대폰 캘린더」가 여는 주소. 개인정보 없음.
+// 휴대폰 캘린더 파일 — (12/29 완료 창에서 캘린더 버튼을 뺌. 주소만 남겨 둠) 개인정보 없음.
 import { icsFile } from "@/lib/apply/calendar";
 
 export const dynamic = "force-dynamic";

@@ -39,6 +39,6 @@ export function GET(req: NextRequest) {
   const msg = error ? (Object.hasOwn(ERR, error) ? ERR[error] : RETRY) : "";
   // 완료 창은 저장에 성공했을 때 받은 서명 쿠키가 있을 때만(주소만 적어서는 안 뜸)
   const state = req.nextUrl.searchParams.has("done") ? readTicket(req.cookies.get(TICKET_COOKIE)?.value) : null;
-  const dialog = state ? doneDialog(state, req.nextUrl.origin, /KAKAOTALK/i.test(req.headers.get("user-agent") ?? "")) : "";
+  const dialog = state ? doneDialog(state) : "";
   return html(LANDING_HTML.replace("</title>", () => `</title>${ICONS}${shareTags(req.nextUrl.origin)}`).replace("<!--알림-->", msg ? `<p class="err" role="alert">${msg}</p>` : "").replace("</body>", () => `${dialog}</body>`));
 }
