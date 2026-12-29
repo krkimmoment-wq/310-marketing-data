@@ -70,8 +70,9 @@ export function doneDialog(state: TicketState, origin: string, inKakaoTalk: bool
     <a class="ok-go" href="${attr(APPLY.channelAddUrl)}" rel="noopener"><i>1</i>${live.add}</a>
     <p class="ok-s">${lines(live.how)}</p>
     <div class="ok-type" role="img" aria-label="${attr(live.wordAlt)}"><span>${live.word}</span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z" fill="currentColor"/></svg></div>
-    <a class="ok-go ok-chat" href="${attr(APPLY.channelChatUrl)}" rel="noopener"><i>2</i>${live.chat}</a>
     <p class="ok-s">${lines(live.arrived)}</p>
+    <a class="ok-go ok-chat" href="${attr(APPLY.channelChatUrl)}" rel="noopener"><i>2</i>${live.chat}</a>
+    <p class="ok-s">${lines(live.paste)}</p>
     <p class="ok-s">${lines(live.note)}</p>
   </div>${roomBox}
   <p class="ok-gift">${lines(gift)}</p>
