@@ -28,8 +28,11 @@ const CSS = `
 #ok .ok-go{background:var(--blue);color:#fff}
 #ok .ok-go i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--blue);font-size:16px;font-style:normal;line-height:1}
 #ok .ok-room{border:2px solid var(--blue);background:#fff;color:var(--blue)}
-#ok .ok-say{position:relative;width:fit-content;margin:6px auto 0;padding:9px 24px;border-radius:18px;background:#d6e8ff;font-size:20px;font-weight:800;line-height:1.4}
-#ok .ok-say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#d6e8ff;border-bottom:0}
+#ok .ok-type{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px;border-radius:12px;background:var(--sky);pointer-events:none;user-select:none;-webkit-user-select:none}
+#ok .ok-type span{flex:1;min-width:0;padding:7px 14px;border-radius:6px;background:#fff;font-size:18px;line-height:1.5;text-align:left}
+#ok .ok-type span::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--blue)}
+#ok .ok-type svg{flex:none;color:#7f9ccf}
+#ok .ok-copy{position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px}
 #ok .ok-t,#ok .ok-box p,#ok .ok-gift{text-wrap:balance}
 @media(max-width:350px){#ok .ok-t br,#ok .ok-box br{display:none}}
 #ok .ok-gift{margin:18px 0 0;font-size:18px;font-weight:800;line-height:1.5}
@@ -65,9 +68,10 @@ export function doneDialog(state: TicketState, origin: string, inKakaoTalk: bool
     <b>${live.title}</b>
     <p>${lines(live.text)}</p>
     <a class="ok-go" href="${attr(APPLY.channelAddUrl)}" rel="noopener"><i>1</i>${live.add}</a>
-    <p class="ok-s">${live.sayTitle}</p>
-    <div class="ok-say">${live.say}</div>
-    <a class="ok-go" href="${attr(APPLY.channelChatUrl)}" rel="noopener"><i>2</i>${live.chat}</a>
+    <p class="ok-s">${lines(live.how)}</p>
+    <div class="ok-type" role="img" aria-label="${attr(live.wordAlt)}"><span>${live.word}</span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z" fill="currentColor"/></svg></div>
+    <a class="ok-go ok-chat" href="${attr(APPLY.channelChatUrl)}" rel="noopener"><i>2</i>${live.chat}</a>
+    <p class="ok-s">${lines(live.arrived)}</p>
     <p class="ok-s">${lines(live.note)}</p>
   </div>${roomBox}
   <p class="ok-gift">${lines(gift)}</p>
@@ -83,6 +87,25 @@ export function doneDialog(state: TicketState, origin: string, inKakaoTalk: bool
   ok.showModal();
   ok.querySelector('.ok-x').addEventListener('click', () => ok.close());
   ok.addEventListener('close', () => history.replaceState(null, '', '/apply'));
+  // 2번 버튼: 누르는 순간 「라이브」를 복사하고 링크는 그대로 열리게 둠(복사가 안 돼도 채팅방은 열림).
+  // 카카오톡 안 브라우저는 새 방식(navigator.clipboard)이 막혀 있어 옛 방식을 먼저 함. 복사용 칸은 창 안에 있어야 골라지고, display:none 이면 복사가 안 됨
+  ok.querySelector('.ok-chat').addEventListener('click', () => {
+    const word = ${JSON.stringify(live.word)};
+    try {
+      const box = document.createElement('textarea');
+      box.className = 'ok-copy';
+      box.readOnly = true;
+      box.value = word;
+      ok.append(box);
+      box.focus({ preventScroll: true });
+      box.setSelectionRange(0, word.length);
+      document.execCommand('copy');
+      box.remove();
+    } catch {}
+    try {
+      navigator.clipboard.writeText(word).catch(() => {});
+    } catch {}
+  });
 }
 </script>
 `;
