@@ -24,6 +24,12 @@ const shareTags = (origin: string) => {
   return Object.entries(og).map(([k, v]) => `<meta property="og:${k}" content="${v}">`).join("") + '<meta name="twitter:card" content="summary_large_image">';
 };
 
+// 브라우저 탭과 휴대폰 홈 화면에 보이는 모멘트핏 로고(홈페이지 탭 그림을 크기만 줄인 것). 310 웹의 탭 그림은 src/app/favicon.ico 로 따로 있음
+const ICONS =
+  '<link rel="icon" type="image/png" sizes="32x32" href="/apply-og/icon-32.png">' +
+  '<link rel="icon" type="image/png" sizes="192x192" href="/apply-og/icon-192.png">' +
+  '<link rel="apple-touch-icon" sizes="180x180" href="/apply-og/icon-180.png">';
+
 export function GET(req: NextRequest) {
   // 제목·선물이 [공란]인 채로 실제 주소에서 열리는 일 막기(내 PC와 미리보기에서는 그대로 보임)
   if (process.env.VERCEL_ENV === "production" && LANDING_HTML.includes("[공란"))
@@ -34,5 +40,5 @@ export function GET(req: NextRequest) {
   // 완료 창은 저장에 성공했을 때 받은 서명 쿠키가 있을 때만(주소만 적어서는 안 뜸)
   const state = req.nextUrl.searchParams.has("done") ? readTicket(req.cookies.get(TICKET_COOKIE)?.value) : null;
   const dialog = state ? doneDialog(state, req.nextUrl.origin, /KAKAOTALK/i.test(req.headers.get("user-agent") ?? "")) : "";
-  return html(LANDING_HTML.replace("</title>", () => `</title>${shareTags(req.nextUrl.origin)}`).replace("<!--알림-->", msg ? `<p class="err" role="alert">${msg}</p>` : "").replace("</body>", () => `${dialog}</body>`));
+  return html(LANDING_HTML.replace("</title>", () => `</title>${ICONS}${shareTags(req.nextUrl.origin)}`).replace("<!--알림-->", msg ? `<p class="err" role="alert">${msg}</p>` : "").replace("</body>", () => `${dialog}</body>`));
 }
