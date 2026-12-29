@@ -11,6 +11,10 @@ export const APPLY = {
   channelName: "모멘트핏 록코치",
   // 라이브 주소를 받을 카카오톡 채널(@momentfit_rok) 추가 주소. 라이브 주소는 신청한 분께만 이 채널로 보냄(12/28 박민수 님)
   channelAddUrl: "https://pf.kakao.com/_NGtpG/friend",
+  // 신청 뒤 들어갈 방(기존 비밀 코칭룸). 방이 정해지면 주소를 채움. 비어 있으면 버튼이 안 나옴
+  room: { label: "라이브 대기방 입장하기", url: "https://open.kakao.com/o/guCd1JXi" },
+  // 링크를 보냈을 때 보이는 제목·설명·그림(1200x630)
+  share: { title: "록코치 무료 라이브 신청 | 1월 4일(월) 저녁 7시 30분", desc: "40대 이후 3개월 -10kg, 3년째 유지하는 다이어트 졸업의 2가지 공식", image: "/apply-og/1.jpg" },
 };
 
 // 환경변수 이름(값은 박민수 님이 Vercel/로컬에 직접 넣음. 없으면 해당 기능만 건너뜀)

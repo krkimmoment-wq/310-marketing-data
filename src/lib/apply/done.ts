@@ -27,6 +27,7 @@ const CSS = `
 #ok .ok-t{margin:10px 0 0;font-size:18px;line-height:1.55}
 #ok a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;text-align:center;font-weight:800;text-decoration:none}
 #ok .ok-go{min-height:60px;margin-top:20px;background:var(--blue);color:#fff;font-size:20px}
+#ok .ok-room{min-height:60px;margin-top:10px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:20px}
 #ok .ok-s{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
 #ok .ok-when{margin-top:18px;padding:16px 14px 14px;border-radius:16px;background:var(--sky);text-align:left}
 #ok .ok-when b{display:block;font-size:19px;font-weight:800;line-height:1.35}
@@ -42,6 +43,7 @@ export function doneDialog(state: TicketState, origin: string, inKakaoTalk: bool
   const ics = `${origin}/apply/calendar`;
   // 카톡 안 브라우저는 파일을 못 여는 경우가 있어 휴대폰의 기본 브라우저로 넘김
   const phone = inKakaoTalk ? `kakaotalk://web/openExternal?url=${encodeURIComponent(ics)}` : ics;
+  const room = APPLY.room.url ? `\n  <a class="ok-room" href="${attr(APPLY.room.url)}" rel="noopener">${APPLY.room.label}</a>\n  <p class="ok-s">라이브 주소는 방이 아니라 채널로 보내요.</p>` : "";
   return `<style>${CSS}</style>
 <dialog id="ok" aria-labelledby="ok-t">
   <button class="ok-x" type="button" aria-label="닫기">×</button>
@@ -49,7 +51,7 @@ export function doneDialog(state: TicketState, origin: string, inKakaoTalk: bool
   <h2 id="ok-t" tabindex="-1" autofocus>${title}</h2>
   <p class="ok-t">${sub}</p>
   <a class="ok-go" href="${attr(APPLY.channelAddUrl)}" rel="noopener">채널 추가하기</a>
-  <p class="ok-s">이미 추가하셨으면 누르지 않으셔도 돼요.</p>
+  <p class="ok-s">이미 추가하셨으면 누르지 않으셔도 돼요.</p>${room}
   <div class="ok-when">
     <b>1월 4일(월) ${APPLY.time}</b>
     <p>잊지 않게 캘린더에 넣어 두세요.<br>휴대폰 캘린더는 ${APPLY.calendar.alarmMinutes}분 전에 알려 줘요.</p>

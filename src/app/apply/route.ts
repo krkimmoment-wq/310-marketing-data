@@ -1,5 +1,6 @@
 // 신청 화면(/apply) — 라이브 신청 페이지 B안(12/28 박민수 님 선택)을 그대로 내보냄. 화면 글자는 landing.ts(자동 생성)에 있음.
 import { NextResponse, type NextRequest } from "next/server";
+import { APPLY } from "@/lib/apply/config";
 import { doneDialog } from "@/lib/apply/done";
 import { LANDING_HTML } from "@/lib/apply/landing";
 import { readTicket, TICKET_COOKIE } from "@/lib/apply/ticket";
@@ -16,6 +17,13 @@ const ERR: Record<string, string> = {
 const html = (body: string, status = 200) =>
   new NextResponse(body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 
+// 링크 미리보기(카톡·슬랙). 없으면 본문의 아무 사진이나 걸림
+const shareTags = (origin: string) => {
+  const { title, desc, image } = APPLY.share;
+  const og = { type: "website", title, description: desc, url: `${origin}/apply`, image: origin + image, "image:width": "1200", "image:height": "630" };
+  return Object.entries(og).map(([k, v]) => `<meta property="og:${k}" content="${v}">`).join("") + '<meta name="twitter:card" content="summary_large_image">';
+};
+
 export function GET(req: NextRequest) {
   // 제목·선물이 [공란]인 채로 실제 주소에서 열리는 일 막기(내 PC와 미리보기에서는 그대로 보임)
   if (process.env.VERCEL_ENV === "production" && LANDING_HTML.includes("[공란"))
@@ -26,5 +34,5 @@ export function GET(req: NextRequest) {
   // 완료 창은 저장에 성공했을 때 받은 서명 쿠키가 있을 때만(주소만 적어서는 안 뜸)
   const state = req.nextUrl.searchParams.has("done") ? readTicket(req.cookies.get(TICKET_COOKIE)?.value) : null;
   const dialog = state ? doneDialog(state, req.nextUrl.origin, /KAKAOTALK/i.test(req.headers.get("user-agent") ?? "")) : "";
-  return html(LANDING_HTML.replace("<!--알림-->", msg ? `<p class="err" role="alert">${msg}</p>` : "").replace("</body>", () => `${dialog}</body>`));
+  return html(LANDING_HTML.replace("</title>", () => `</title>${shareTags(req.nextUrl.origin)}`).replace("<!--알림-->", msg ? `<p class="err" role="alert">${msg}</p>` : "").replace("</body>", () => `${dialog}</body>`));
 }
