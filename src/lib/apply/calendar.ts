@@ -3,7 +3,7 @@ import { APPLY } from "@/lib/apply/config";
 
 const { start, end, alarmMinutes } = APPLY.calendar;
 const utc = (iso: string) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
-const memo = `라이브 주소는 카카오톡 채널 「${APPLY.channelName}」 채팅에 「라이브」라고 남기신 분께 보냅니다.\n「라이브」 남기기: ${APPLY.channelChatUrl}\n채널 추가: ${APPLY.channelAddUrl}`;
+const memo = `라이브 주소는 카카오톡 채널 「${APPLY.channelName}」 채팅에 「라이브」라고 남기신 분께 보내 드립니다.\n「라이브」 남기기: ${APPLY.channelChatUrl}\n채널 추가: ${APPLY.channelAddUrl}`;
 
 export const googleCalendarUrl = () =>
   `https://calendar.google.com/calendar/render?${new URLSearchParams({
