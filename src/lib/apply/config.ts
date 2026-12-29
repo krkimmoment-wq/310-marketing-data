@@ -37,4 +37,10 @@ export const SYNC = {
   linkPath: "o/guCd1JXi",
 };
 
+// 카카오 로그인이 끝나고 돌아올 주소. 로그인을 시작한 주소가 아래 두 곳이면 그 주소로, 아니면 환경변수 값으로 돌아옴.
+// 로그인을 시작할 때와 토큰을 받을 때 같은 값이어야 해서 두 곳 모두 이 함수를 씀. 두 주소 모두 카카오 개발자 화면에 등록되어 있어야 함.
+const KAKAO_HOSTS = ["310-marketing-data.vercel.app", "live.momentfit.org"];
+export const kakaoRedirectUri = (host: string | null) =>
+  host && KAKAO_HOSTS.includes(host) ? `https://${host}/api/kakao/callback` : process.env[ENV_NAMES.redirectUri]!;
+
 export const kakaoReady = () => !!process.env[ENV_NAMES.restKey] && !!process.env[ENV_NAMES.redirectUri];

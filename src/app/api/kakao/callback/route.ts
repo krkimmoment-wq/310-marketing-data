@@ -1,6 +1,6 @@
 // 카카오 동의 뒤 돌아오는 곳 — 코드 → 토큰 → 회원번호·이름·전화번호 → 신청 저장 → 완료 화면. 어느 단계든 실패하면 /apply?error=… 로(거짓 완료 금지).
 import { NextResponse, type NextRequest } from "next/server";
-import { ENV_NAMES, APPLY, kakaoReady } from "@/lib/apply/config";
+import { ENV_NAMES, APPLY, kakaoReady, kakaoRedirectUri } from "@/lib/apply/config";
 import { createAdminClient } from "@/lib/apply/admin";
 import { issueTicket, TICKET_COOKIE, ticketMaxAge, ticketReady } from "@/lib/apply/ticket";
 import { sendWelcome } from "@/lib/apply/kakaosync";
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
   const body = new URLSearchParams({
     grant_type: "authorization_code",
     client_id: process.env[ENV_NAMES.restKey]!,
-    redirect_uri: process.env[ENV_NAMES.redirectUri]!,
+    redirect_uri: kakaoRedirectUri(req.headers.get("host")),
     code,
   });
   const secret = process.env[ENV_NAMES.clientSecret];
