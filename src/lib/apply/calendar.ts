@@ -1,9 +1,9 @@
 // 라이브 일정을 캘린더에 넣는 두 가지 길: 구글 캘린더 주소, 휴대폰 캘린더 파일(.ics, 시작 전 알림 포함)
-import { APPLY } from "@/lib/apply/config";
+import { APPLY, DONE } from "@/lib/apply/config";
 
 const { start, end, alarmMinutes } = APPLY.calendar;
 const utc = (iso: string) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
-const memo = `라이브 주소는 시작 전에 카카오톡 「${APPLY.channelName}」 채널로 보내요.\n못 받으셨으면 채널 채팅에 「라이브」와 성함을 남겨 주세요.\n${APPLY.channelAddUrl}`;
+const memo = `${DONE.live.text}\n${APPLY.channelChatUrl}`;
 
 export const googleCalendarUrl = () =>
   `https://calendar.google.com/calendar/render?${new URLSearchParams({

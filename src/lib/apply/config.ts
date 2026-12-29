@@ -11,10 +11,30 @@ export const APPLY = {
   channelName: "모멘트핏 록코치",
   // 라이브 주소를 받을 카카오톡 채널(@momentfit_rok) 추가 주소. 라이브 주소는 신청한 분께만 이 채널로 보냄(12/28 박민수 님)
   channelAddUrl: "https://pf.kakao.com/_NGtpG/friend",
+  channelChatUrl: "https://pf.kakao.com/_NGtpG/chat", // 채널 채팅. 여기에 「라이브」를 남긴 분께 라이브 주소를 보냄(12/29 박민수 님)
   // 신청 뒤 들어갈 방(기존 비밀 코칭룸). 방이 정해지면 주소를 채움. 비어 있으면 버튼이 안 나옴
   room: { label: "라이브 대기방 입장하기", url: "https://open.kakao.com/o/guCd1JXi" },
   // 링크를 보냈을 때 보이는 제목·설명·그림(1200x630)
   share: { title: "록코치 무료 라이브 신청 | 1월 4일(월) 저녁 7시 30분", desc: "40대 이후 3개월 -10kg, 3년째 유지하는 다이어트 졸업의 2가지 공식", image: "/apply-og/b.jpg" },
+};
+
+// 신청 완료 창 글(임시 글, 12/29). 최종 글이 오면 여기만 고침. 캘린더 메모도 live.text 를 같이 씀
+export const DONE = {
+  title: "신청이 완료됐어요",
+  titleAgain: "이미 신청되어 있어요",
+  sent: "카톡으로 안내를 보냈어요.", // 카톡이 실제로 나간 분께만 보임
+  live: {
+    title: "라이브 주소 받기",
+    text: `카카오톡 채널 「${APPLY.channelName}」를 추가하고 채팅에 「라이브」라고 남겨 주세요. 남겨 주신 분께 라이브 주소를 보내요.`,
+    add: "채널 추가하기",
+    word: "라이브", // 1안: 말풍선에 적히는 글자
+    image: "", // B안: 안내 그림 주소(예: "/apply-og/live-guide.png"). 채우면 말풍선 대신 그림이 나옴
+    imageAlt: "채널 채팅에 「라이브」라고 남기는 모습",
+    chat: "채팅에 「라이브」 남기기",
+    note: "채널을 이미 추가하셨어도 「라이브」는 남겨 주세요.",
+  },
+  room: { title: "라이브 대기방", text: "라이브를 함께 기다리는 카카오톡 오픈채팅방이에요." },
+  gift: "선물을 준비했습니다. 라이브에서 공개합니다.",
 };
 
 // 환경변수 이름(값은 박민수 님이 Vercel/로컬에 직접 넣음. 없으면 해당 기능만 건너뜀)

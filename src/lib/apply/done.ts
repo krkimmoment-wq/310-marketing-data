@@ -1,18 +1,12 @@
 // 신청 완료 창 — 신청 페이지 위에 뜸(12/22 박민수 님: 아마겟돈 녹화처럼, 캘린더 버튼 포함).
+// 칸 하나 = 라이브 주소 받기(채널 추가 → 채팅에 「라이브」), 칸 둘 = 라이브 대기방(12/29 박민수 님). 글은 config.ts 의 DONE.
 // 「카톡으로 안내를 보냈어요」는 실제로 발송된 경우(sent)에만 씀(거짓 안내 금지).
 import { googleCalendarUrl } from "@/lib/apply/calendar";
-import { APPLY } from "@/lib/apply/config";
+import { APPLY, DONE } from "@/lib/apply/config";
 import type { TicketState } from "@/lib/apply/ticket";
 
-const CHANNEL = `「${APPLY.channelName}」`;
-const ADD = `라이브 주소는 시작 전에 ${CHANNEL} 채널로 보내요.<br>채널을 추가하셔야 받을 수 있어요.`;
-
-const COPY: Record<TicketState, { title: string; sub: string }> = {
-  sent: { title: "신청이 완료됐어요", sub: `카톡으로 안내를 보냈어요.<br>라이브 주소는 ${CHANNEL} 채널로 따로 보내요.<br>채널을 추가하셔야 받을 수 있어요.` },
-  saved: { title: "신청이 완료됐어요", sub: ADD },
-  again: { title: "이미 신청되어 있어요", sub: ADD },
-};
-
+// 「라이브」라고 처럼 닫는 괄호 바로 뒤 글자가 다음 줄로 떨어지지 않게 묶음
+const keep = (s: string) => s.replace(/」(?=[가-힣])/g, "」\u2060");
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 // 신청 페이지가 바뀌어도 창 모양이 그대로이게 글꼴·색·칸 이름(ok-)을 창이 따로 가짐
@@ -26,9 +20,19 @@ const CSS = `
 #ok h2{outline:0;margin:16px 0 0;font-size:28px;font-weight:800;line-height:1.25;color:var(--ink)}
 #ok .ok-t{margin:10px 0 0;font-size:18px;line-height:1.55}
 #ok a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;text-align:center;font-weight:800;text-decoration:none}
-#ok .ok-go{min-height:60px;margin-top:20px;background:var(--blue);color:#fff;font-size:20px}
-#ok .ok-room{min-height:60px;margin-top:10px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:20px}
-#ok .ok-s{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
+#ok .ok-box{margin-top:18px;padding:18px 14px 16px;border:2px solid #c9d8f5;border-radius:16px}
+#ok .ok-box b{display:block;font-size:22px;font-weight:800;line-height:1.3}
+#ok .ok-box p{margin:8px 0 0;font-size:17px;line-height:1.5}
+#ok .ok-box .ok-s{margin-top:10px;font-size:16px;color:var(--muted)}
+#ok .ok-go,#ok .ok-room{min-height:60px;margin-top:14px;padding:6px 10px;font-size:19px;line-height:1.3}
+#ok .ok-go{background:var(--blue);color:#fff}
+#ok .ok-go i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--blue);font-size:16px;font-style:normal;line-height:1}
+#ok .ok-room{border:2px solid var(--blue);background:#fff;color:var(--blue)}
+#ok .ok-say{position:relative;width:fit-content;margin:18px auto 0;padding:9px 24px;border-radius:18px;background:#d6e8ff;font-size:20px;font-weight:800;line-height:1.4}
+#ok .ok-say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#d6e8ff;border-bottom:0}
+#ok .ok-pic{display:block;width:100%;height:auto;margin-top:14px;border-radius:12px}
+#ok .ok-box p,#ok .ok-gift{text-wrap:balance}
+#ok .ok-gift{margin:18px 0 0;font-size:18px;font-weight:800;line-height:1.5}
 #ok .ok-when{margin-top:18px;padding:16px 14px 14px;border-radius:16px;background:var(--sky);text-align:left}
 #ok .ok-when b{display:block;font-size:19px;font-weight:800;line-height:1.35}
 #ok .ok-when p{margin:6px 0 12px;font-size:16px;line-height:1.5;color:var(--muted)}
@@ -39,19 +43,33 @@ const CSS = `
 body:has(#ok[open]){overflow:hidden}`;
 
 export function doneDialog(state: TicketState, origin: string, inKakaoTalk: boolean) {
-  const { title, sub } = COPY[state];
+  const { live, room, gift } = DONE;
   const ics = `${origin}/apply/calendar`;
   // 카톡 안 브라우저는 파일을 못 여는 경우가 있어 휴대폰의 기본 브라우저로 넘김
   const phone = inKakaoTalk ? `kakaotalk://web/openExternal?url=${encodeURIComponent(ics)}` : ics;
-  const room = APPLY.room.url ? `\n  <a class="ok-room" href="${attr(APPLY.room.url)}" rel="noopener">${APPLY.room.label}</a>\n  <p class="ok-s">라이브 주소는 방이 아니라 채널로 보내요.</p>` : "";
+  const look = live.image ? `<img class="ok-pic" src="${attr(live.image)}" alt="${attr(live.imageAlt)}">` : `<div class="ok-say" role="img" aria-label="${attr(live.imageAlt)}">${live.word}</div>`;
+  const roomBox = APPLY.room.url
+    ? `
+  <div class="ok-box">
+    <b>${room.title}</b>
+    <p>${room.text}</p>
+    <a class="ok-room" href="${attr(APPLY.room.url)}" rel="noopener">${APPLY.room.label}</a>
+  </div>`
+    : "";
   return `<style>${CSS}</style>
 <dialog id="ok" aria-labelledby="ok-t">
   <button class="ok-x" type="button" aria-label="닫기">×</button>
   <div class="ok-c"><svg width="38" height="38" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 29l13 13L46 14" fill="none" stroke="#184A9F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <h2 id="ok-t" tabindex="-1" autofocus>${title}</h2>
-  <p class="ok-t">${sub}</p>
-  <a class="ok-go" href="${attr(APPLY.channelAddUrl)}" rel="noopener">채널 추가하기</a>
-  <p class="ok-s">이미 추가하셨으면 누르지 않으셔도 돼요.</p>${room}
+  <h2 id="ok-t" tabindex="-1" autofocus>${state === "again" ? DONE.titleAgain : DONE.title}</h2>${state === "sent" ? `\n  <p class="ok-t">${DONE.sent}</p>` : ""}
+  <div class="ok-box">
+    <b>${live.title}</b>
+    <p>${keep(live.text)}</p>
+    <a class="ok-go" href="${attr(APPLY.channelAddUrl)}" rel="noopener"><i>1</i>${live.add}</a>
+    ${look}
+    <a class="ok-go" href="${attr(APPLY.channelChatUrl)}" rel="noopener"><i>2</i>${live.chat}</a>
+    <p class="ok-s">${keep(live.note)}</p>
+  </div>${roomBox}
+  <p class="ok-gift">${gift}</p>
   <div class="ok-when">
     <b>1월 4일(월) ${APPLY.time}</b>
     <p>잊지 않게 캘린더에 넣어 두세요.<br>휴대폰 캘린더는 ${APPLY.calendar.alarmMinutes}분 전에 알려 줘요.</p>
