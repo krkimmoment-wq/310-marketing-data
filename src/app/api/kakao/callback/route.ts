@@ -2,7 +2,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ENV_NAMES, APPLY, kakaoReady, kakaoRedirectUri } from "@/lib/apply/config";
 import { createAdminClient } from "@/lib/apply/admin";
-import { issueTicket, TICKET_COOKIE, ticketMaxAge, ticketReady } from "@/lib/apply/ticket";
+import { issueTicket, readTicket, TICKET_COOKIE, ticketMaxAge, ticketReady } from "@/lib/apply/ticket";
 import { sendWelcome } from "@/lib/apply/kakaosync";
 
 // 카카오가 응답하지 않거나 연결이 끊기면 null → 서버 오류 화면 대신 안내 글로 돌려보냄
@@ -15,7 +15,11 @@ export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
   const state = req.nextUrl.searchParams.get("state");
   if (!code) return back(req, "denied"); // 동의 취소 등
-  if (!state || state !== req.cookies.get("kakao_state")?.value) return back(req, "state");
+  if (!state || state !== req.cookies.get("kakao_state")?.value) {
+    // 신청을 마친 분이 친구 추가 화면에서 「뒤로」를 누르면 이 주소가 다시 열림 → 저장이 끝난 확인표가 있으면 오류 대신 완료 창
+    if (readTicket(req.cookies.get(TICKET_COOKIE)?.value)) return NextResponse.redirect(new URL("/apply?done=1", req.url));
+    return back(req, "state");
+  }
 
   const body = new URLSearchParams({
     grant_type: "authorization_code",
