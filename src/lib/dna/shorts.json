@@ -1,0 +1,760 @@
+{
+ "asOf": "2026-12-30",
+ "median": 0.47,
+ "count": 251,
+ "bars": [
+  [
+   "골반·고관절",
+   0.91,
+   "11편",
+   "",
+   "gap"
+  ],
+  [
+   "목·어깨",
+   0.8,
+   "13편",
+   "",
+   ""
+  ],
+  [
+   "엉덩이",
+   0.6,
+   "33편",
+   "",
+   ""
+  ],
+  [
+   "팔뚝·하체",
+   0.47,
+   "27편",
+   "",
+   ""
+  ],
+  [
+   "뱃살",
+   0.43,
+   "55편",
+   "",
+   "over"
+  ],
+  [
+   "허리·무릎·통증",
+   0.38,
+   "15편",
+   "",
+   ""
+  ],
+  [
+   "식후·혈당",
+   0.33,
+   "31편",
+   "",
+   "over"
+  ]
+ ],
+ "videos": {
+  "DtO0xNytpDw": {
+   "topic": "팔뚝·하체",
+   "views": "70.0만",
+   "subs": 317,
+   "rate": "0.45",
+   "base": "0.50",
+   "ratio": "0.91",
+   "judge": "평소만큼"
+  },
+  "k2RKE3ngBRg": {
+   "topic": "뱃살",
+   "views": "24.6만",
+   "subs": 38,
+   "rate": "0.15",
+   "base": "0.44",
+   "ratio": "0.35",
+   "judge": "평소보다 덜됨"
+  },
+  "Jx4YnOq7J0A": {
+   "topic": "골반·고관절",
+   "views": "19.5만",
+   "subs": 127,
+   "rate": "0.65",
+   "base": "0.97",
+   "ratio": "0.67",
+   "judge": "평소만큼"
+  },
+  "Yr9gRbzh2b0": {
+   "topic": "엉덩이",
+   "views": "18.5만",
+   "subs": 80,
+   "rate": "0.43",
+   "base": "0.60",
+   "ratio": "0.72",
+   "judge": "평소만큼"
+  },
+  "pvI_kCLVZp0": {
+   "topic": "식후·혈당",
+   "views": "17.9만",
+   "subs": 114,
+   "rate": "0.64",
+   "base": "0.30",
+   "ratio": "2.12",
+   "judge": "평소보다 잘됨"
+  },
+  "gqcSroQxy9U": {
+   "topic": "동작 자세(스쿼트·플랭크 등)",
+   "views": "14.0만",
+   "subs": 35,
+   "rate": "0.25",
+   "base": "0.60",
+   "ratio": "0.42",
+   "judge": "평소보다 덜됨"
+  },
+  "1dYTTJnVVyc": {
+   "topic": "골반·고관절",
+   "views": "13.2만",
+   "subs": 67,
+   "rate": "0.51",
+   "base": "0.97",
+   "ratio": "0.52",
+   "judge": "평소보다 덜됨"
+  },
+  "R_Ntk2Oowlk": {
+   "topic": "기타",
+   "views": "11.7만",
+   "subs": 56,
+   "rate": "0.48",
+   "base": "0.55",
+   "ratio": "0.87",
+   "judge": "평소만큼"
+  },
+  "DuCWhFECRjQ": {
+   "topic": "뱃살",
+   "views": "11.4만",
+   "subs": 24,
+   "rate": "0.21",
+   "base": "0.44",
+   "ratio": "0.48",
+   "judge": "평소보다 덜됨"
+  },
+  "wHLAFOyJJPQ": {
+   "topic": "뱃살",
+   "views": "11.1만",
+   "subs": 26,
+   "rate": "0.23",
+   "base": "0.44",
+   "ratio": "0.53",
+   "judge": "평소보다 덜됨"
+  },
+  "8_x_Iw_A-hM": {
+   "topic": "뱃살",
+   "views": "10.4만",
+   "subs": 29,
+   "rate": "0.28",
+   "base": "0.44",
+   "ratio": "0.63",
+   "judge": "평소보다 덜됨"
+  },
+  "fKhQ6iYYO-c": {
+   "topic": "식후·혈당",
+   "views": "9.8만",
+   "subs": 56,
+   "rate": "0.57",
+   "base": "0.30",
+   "ratio": "1.89",
+   "judge": "평소보다 잘됨"
+  },
+  "l4CxqivqiQo": {
+   "topic": "목·어깨",
+   "views": "9.8만",
+   "subs": 78,
+   "rate": "0.80",
+   "base": "0.80",
+   "ratio": "0.99",
+   "judge": "평소만큼"
+  },
+  "EP7kOOo0nrE": {
+   "topic": "목·어깨",
+   "views": "9.4만",
+   "subs": 49,
+   "rate": "0.52",
+   "base": "0.80",
+   "ratio": "0.65",
+   "judge": "평소보다 덜됨"
+  },
+  "fpNhW6CoA9A": {
+   "topic": "엉덩이",
+   "views": "8.7만",
+   "subs": 28,
+   "rate": "0.32",
+   "base": "0.60",
+   "ratio": "0.54",
+   "judge": "평소보다 덜됨"
+  },
+  "OVBosdzfWjY": {
+   "topic": "스트레칭·폼롤러",
+   "views": "7.9만",
+   "subs": 59,
+   "rate": "0.75",
+   "base": "0.48",
+   "ratio": "1.55",
+   "judge": "평소보다 잘됨"
+  },
+  "j8qBQCXZS1E": {
+   "topic": "기타",
+   "views": "7.8만",
+   "subs": 40,
+   "rate": "0.51",
+   "base": "0.55",
+   "ratio": "0.93",
+   "judge": "평소만큼"
+  },
+  "RmtiRH11gpg": {
+   "topic": "식후·혈당",
+   "views": "7.7만",
+   "subs": 21,
+   "rate": "0.27",
+   "base": "0.33",
+   "ratio": "0.82",
+   "judge": "평소만큼"
+  },
+  "r8kPjGlsWqk": {
+   "topic": "뱃살",
+   "views": "7.1만",
+   "subs": 11,
+   "rate": "0.15",
+   "base": "0.44",
+   "ratio": "0.35",
+   "judge": "평소보다 덜됨"
+  },
+  "dn9P75DKsb0": {
+   "topic": "스트레칭·폼롤러",
+   "views": "7.1만",
+   "subs": 16,
+   "rate": "0.22",
+   "base": "0.51",
+   "ratio": "0.44",
+   "judge": "평소보다 덜됨"
+  },
+  "-_j2od1LZa8": {
+   "topic": "뱃살",
+   "views": "6.8만",
+   "subs": 22,
+   "rate": "0.32",
+   "base": "0.44",
+   "ratio": "0.74",
+   "judge": "평소만큼"
+  },
+  "_CJU8N_YINw": {
+   "topic": "엉덩이",
+   "views": "6.7만",
+   "subs": 11,
+   "rate": "0.16",
+   "base": "0.60",
+   "ratio": "0.27",
+   "judge": "평소보다 덜됨"
+  },
+  "IiWiUf_hZbA": {
+   "topic": "감량·식단",
+   "views": "6.5만",
+   "subs": 13,
+   "rate": "0.20",
+   "base": "0.27",
+   "ratio": "0.73",
+   "judge": "평소만큼"
+  },
+  "oi6IVfiNmdU": {
+   "topic": "식후·혈당",
+   "views": "4.8만",
+   "subs": 11,
+   "rate": "0.23",
+   "base": "0.33",
+   "ratio": "0.70",
+   "judge": "평소만큼"
+  },
+  "THhiyhU28vY": {
+   "topic": "허리·무릎·통증",
+   "views": "4.7만",
+   "subs": 18,
+   "rate": "0.38",
+   "base": "0.43",
+   "ratio": "0.88",
+   "judge": "평소만큼"
+  },
+  "eLOTZ0Rv8UQ": {
+   "topic": "엉덩이",
+   "views": "4.4만",
+   "subs": 12,
+   "rate": "0.27",
+   "base": "0.60",
+   "ratio": "0.45",
+   "judge": "평소보다 덜됨"
+  },
+  "7kFyKIekNdc": {
+   "topic": "엉덩이",
+   "views": "4.4만",
+   "subs": 16,
+   "rate": "0.37",
+   "base": "0.60",
+   "ratio": "0.61",
+   "judge": "평소보다 덜됨"
+  },
+  "nnNtS9OBr5s": {
+   "topic": "걷기·유산소·전신",
+   "views": "4.1만",
+   "subs": 8,
+   "rate": "0.20",
+   "base": "",
+   "ratio": "",
+   "judge": "비교 모자람"
+  },
+  "y-rjXKQE2cw": {
+   "topic": "식후·혈당",
+   "views": "4.0만",
+   "subs": 6,
+   "rate": "0.15",
+   "base": "0.33",
+   "ratio": "0.45",
+   "judge": "평소보다 덜됨"
+  },
+  "tFsuTCBhGaw": {
+   "topic": "뱃살",
+   "views": "3.8만",
+   "subs": 15,
+   "rate": "0.40",
+   "base": "0.44",
+   "ratio": "0.90",
+   "judge": "평소만큼"
+  },
+  "5-OoXyhbjfM": {
+   "topic": "감량·식단",
+   "views": "3.7만",
+   "subs": 19,
+   "rate": "0.51",
+   "base": "0.20",
+   "ratio": "2.49",
+   "judge": "평소보다 잘됨"
+  },
+  "CUalD6KeB24": {
+   "topic": "뱃살",
+   "views": "3.7만",
+   "subs": 6,
+   "rate": "0.16",
+   "base": "0.44",
+   "ratio": "0.36",
+   "judge": "평소보다 덜됨"
+  },
+  "O-fgCjvoFks": {
+   "topic": "뱃살",
+   "views": "3.7만",
+   "subs": 3,
+   "rate": "0.08",
+   "base": "0.44",
+   "ratio": "0.18",
+   "judge": "평소보다 덜됨"
+  },
+  "y86CPLTUPBY": {
+   "topic": "뱃살",
+   "views": "3.6만",
+   "subs": 3,
+   "rate": "0.08",
+   "base": "0.44",
+   "ratio": "0.19",
+   "judge": "평소보다 덜됨"
+  },
+  "vtAJR7hWw-s": {
+   "topic": "동작 자세(스쿼트·플랭크 등)",
+   "views": "3.6만",
+   "subs": 11,
+   "rate": "0.31",
+   "base": "0.60",
+   "ratio": "0.51",
+   "judge": "평소보다 덜됨"
+  },
+  "JILJP-wa-O4": {
+   "topic": "뱃살",
+   "views": "3.6만",
+   "subs": 13,
+   "rate": "0.36",
+   "base": "0.44",
+   "ratio": "0.83",
+   "judge": "평소만큼"
+  },
+  "jxTVYzxbqGQ": {
+   "topic": "스트레칭·폼롤러",
+   "views": "3.5만",
+   "subs": 9,
+   "rate": "0.26",
+   "base": "0.51",
+   "ratio": "0.50",
+   "judge": "평소보다 덜됨"
+  },
+  "rkLoECgOGnc": {
+   "topic": "뱃살",
+   "views": "3.5만",
+   "subs": 16,
+   "rate": "0.46",
+   "base": "0.41",
+   "ratio": "1.11",
+   "judge": "평소만큼"
+  },
+  "aTn7IK68Oxk": {
+   "topic": "팔뚝·하체",
+   "views": "3.5만",
+   "subs": 10,
+   "rate": "0.29",
+   "base": "0.50",
+   "ratio": "0.58",
+   "judge": "평소보다 덜됨"
+  },
+  "6V10LXQu2ZY": {
+   "topic": "팔뚝·하체",
+   "views": "3.4만",
+   "subs": 18,
+   "rate": "0.53",
+   "base": "0.46",
+   "ratio": "1.15",
+   "judge": "평소만큼"
+  },
+  "iBCv7jF7sts": {
+   "topic": "엉덩이",
+   "views": "3.4만",
+   "subs": 7,
+   "rate": "0.21",
+   "base": "0.60",
+   "ratio": "0.35",
+   "judge": "평소보다 덜됨"
+  },
+  "bA2z2Yjm0ds": {
+   "topic": "골반·고관절",
+   "views": "3.3만",
+   "subs": 9,
+   "rate": "0.27",
+   "base": "0.97",
+   "ratio": "0.28",
+   "judge": "평소보다 덜됨"
+  },
+  "E_8sEWqtkJU": {
+   "topic": "골반·고관절",
+   "views": "3.2만",
+   "subs": 35,
+   "rate": "1.11",
+   "base": "0.88",
+   "ratio": "1.26",
+   "judge": "평소만큼"
+  },
+  "6SIRzmKH3MA": {
+   "topic": "팔뚝·하체",
+   "views": "3.2만",
+   "subs": 10,
+   "rate": "0.32",
+   "base": "0.50",
+   "ratio": "0.64",
+   "judge": "평소보다 덜됨"
+  },
+  "3a6n-Fa5FWM": {
+   "topic": "스트레칭·폼롤러",
+   "views": "2.9만",
+   "subs": 14,
+   "rate": "0.48",
+   "base": "0.51",
+   "ratio": "0.95",
+   "judge": "평소만큼"
+  },
+  "ITVyCqVI-DM": {
+   "topic": "동작 자세(스쿼트·플랭크 등)",
+   "views": "2.9만",
+   "subs": 12,
+   "rate": "0.41",
+   "base": "0.60",
+   "ratio": "0.69",
+   "judge": "평소만큼"
+  },
+  "atkmbyy1Dnk": {
+   "topic": "식후·혈당",
+   "views": "2.6만",
+   "subs": 5,
+   "rate": "0.19",
+   "base": "0.33",
+   "ratio": "0.58",
+   "judge": "평소보다 덜됨"
+  },
+  "zWYR21xaBVo": {
+   "topic": "팔뚝·하체",
+   "views": "2.6만",
+   "subs": 12,
+   "rate": "0.47",
+   "base": "0.49",
+   "ratio": "0.95",
+   "judge": "평소만큼"
+  },
+  "JraqBSt1MPI": {
+   "topic": "뱃살",
+   "views": "2.4만",
+   "subs": 6,
+   "rate": "0.25",
+   "base": "0.44",
+   "ratio": "0.56",
+   "judge": "평소보다 덜됨"
+  },
+  "U2_egvZO6Z0": {
+   "topic": "식후·혈당",
+   "views": "2.4만",
+   "subs": 3,
+   "rate": "0.12",
+   "base": "0.33",
+   "ratio": "0.37",
+   "judge": "평소보다 덜됨"
+  },
+  "xE9UdV4T91Y": {
+   "topic": "뱃살",
+   "views": "2.3만",
+   "subs": 3,
+   "rate": "0.13",
+   "base": "0.44",
+   "ratio": "0.30",
+   "judge": "평소보다 덜됨"
+  },
+  "tgL-eByb-wk": {
+   "topic": "뱃살",
+   "views": "2.1만",
+   "subs": 3,
+   "rate": "0.14",
+   "base": "0.44",
+   "ratio": "0.32",
+   "judge": "평소보다 덜됨"
+  },
+  "MizqqTxOL0w": {
+   "topic": "엉덩이",
+   "views": "2.0만",
+   "subs": 14,
+   "rate": "0.71",
+   "base": "0.57",
+   "ratio": "1.25",
+   "judge": "평소만큼"
+  },
+  "vxtFFCoe9xI": {
+   "topic": "엉덩이",
+   "views": "1.9만",
+   "subs": 10,
+   "rate": "0.54",
+   "base": "0.60",
+   "ratio": "0.90",
+   "judge": "평소만큼"
+  },
+  "-isV9AIJwC8": {
+   "topic": "걷기·유산소·전신",
+   "views": "1.8만",
+   "subs": 0,
+   "rate": "0.00",
+   "base": "",
+   "ratio": "",
+   "judge": "비교 모자람"
+  },
+  "yJ5f4Gs4Hcg": {
+   "topic": "식후·혈당",
+   "views": "1.8만",
+   "subs": 3,
+   "rate": "0.17",
+   "base": "0.33",
+   "ratio": "0.50",
+   "judge": "평소보다 덜됨"
+  },
+  "YYQiYPUj3Q0": {
+   "topic": "팔뚝·하체",
+   "views": "1.7만",
+   "subs": 3,
+   "rate": "0.18",
+   "base": "0.50",
+   "ratio": "0.36",
+   "judge": "평소보다 덜됨"
+  },
+  "C2Zqr5_dCxY": {
+   "topic": "식후·혈당",
+   "views": "1.6만",
+   "subs": 7,
+   "rate": "0.42",
+   "base": "0.30",
+   "ratio": "1.41",
+   "judge": "평소만큼"
+  },
+  "FAWfalj-8fA": {
+   "topic": "감량·식단",
+   "views": "1.6만",
+   "subs": 6,
+   "rate": "0.38",
+   "base": "0.20",
+   "ratio": "1.84",
+   "judge": "평소보다 잘됨"
+  },
+  "YAPOgfkLHao": {
+   "topic": "팔뚝·하체",
+   "views": "1.5만",
+   "subs": 5,
+   "rate": "0.33",
+   "base": "0.50",
+   "ratio": "0.66",
+   "judge": "평소보다 덜됨"
+  },
+  "a_buruEY_R8": {
+   "topic": "스트레칭·폼롤러",
+   "views": "1.5만",
+   "subs": 5,
+   "rate": "0.33",
+   "base": "0.51",
+   "ratio": "0.66",
+   "judge": "평소보다 덜됨"
+  },
+  "j1WTsNgtJkI": {
+   "topic": "팔뚝·하체",
+   "views": "1.5만",
+   "subs": 16,
+   "rate": "1.08",
+   "base": "0.46",
+   "ratio": "2.34",
+   "judge": "평소보다 잘됨"
+  },
+  "VKh0i9SL9l0": {
+   "topic": "뱃살",
+   "views": "1.4만",
+   "subs": 5,
+   "rate": "0.35",
+   "base": "0.44",
+   "ratio": "0.79",
+   "judge": "평소만큼"
+  },
+  "8xfUhx0F7No": {
+   "topic": "허리·무릎·통증",
+   "views": "1.4만",
+   "subs": 8,
+   "rate": "0.57",
+   "base": "0.37",
+   "ratio": "1.57",
+   "judge": "평소보다 잘됨"
+  },
+  "ITvWbcJWBAE": {
+   "topic": "팔뚝·하체",
+   "views": "1.4만",
+   "subs": 12,
+   "rate": "0.89",
+   "base": "0.46",
+   "ratio": "1.93",
+   "judge": "평소보다 잘됨"
+  },
+  "5OTaenOCHME": {
+   "topic": "식후·혈당",
+   "views": "1.3만",
+   "subs": 1,
+   "rate": "0.08",
+   "base": "0.33",
+   "ratio": "0.23",
+   "judge": "평소보다 덜됨"
+  },
+  "WT5w_fjK8eg": {
+   "topic": "식후·혈당",
+   "views": "1.3만",
+   "subs": 0,
+   "rate": "0.00",
+   "base": "0.33",
+   "ratio": "0.00",
+   "judge": "평소보다 덜됨"
+  },
+  "MVGFdahiiUo": {
+   "topic": "감량·식단",
+   "views": "1.2만",
+   "subs": 4,
+   "rate": "0.34",
+   "base": "0.20",
+   "ratio": "1.67",
+   "judge": "평소보다 잘됨"
+  },
+  "f7TzFHXe8MI": {
+   "topic": "감량·식단",
+   "views": "1.1만",
+   "subs": 4,
+   "rate": "0.35",
+   "base": "0.20",
+   "ratio": "1.73",
+   "judge": "평소보다 잘됨"
+  },
+  "5ebprYB3lNc": {
+   "topic": "허리·무릎·통증",
+   "views": "1.0만",
+   "subs": 2,
+   "rate": "0.21",
+   "base": "0.45",
+   "ratio": "0.47",
+   "judge": "평소보다 덜됨"
+  },
+  "ilGtZ7HQbB4": {
+   "topic": "목·어깨",
+   "views": "0.9만",
+   "subs": 7,
+   "rate": "0.80",
+   "base": "0.80",
+   "ratio": "1.00",
+   "judge": "평소만큼"
+  },
+  "f1K4lIdGfMo": {
+   "topic": "식후·혈당",
+   "views": "0.6만",
+   "subs": 2,
+   "rate": "0.36",
+   "base": "0.30",
+   "ratio": "1.18",
+   "judge": "평소만큼"
+  },
+  "S8JOaAokyWw": {
+   "topic": "기타",
+   "views": "0.0만",
+   "subs": 0,
+   "rate": "0.00",
+   "base": "0.53",
+   "ratio": "",
+   "judge": "조회 모자람"
+  },
+  "u5m14CmyD8k": {
+   "topic": "팔뚝·하체",
+   "views": "0.0만",
+   "subs": 0,
+   "rate": "0.00",
+   "base": "0.47",
+   "ratio": "",
+   "judge": "조회 모자람"
+  },
+  "jz3kACPV_uw": {
+   "topic": "팔뚝·하체",
+   "views": "0.0만",
+   "subs": 0,
+   "rate": "0.00",
+   "base": "0.47",
+   "ratio": "",
+   "judge": "조회 모자람"
+  },
+  "D4Q57zQETfo": {
+   "topic": "목·어깨",
+   "views": "0.0만",
+   "subs": 0,
+   "rate": "0.00",
+   "base": "0.80",
+   "ratio": "",
+   "judge": "조회 모자람"
+  },
+  "YZ7auekCL0o": {
+   "topic": "허리·무릎·통증",
+   "views": "0.0만",
+   "subs": 0,
+   "rate": "0.00",
+   "base": "0.38",
+   "ratio": "",
+   "judge": "숫자 확정 전"
+  },
+  "LDhBO9QwoZU": {
+   "topic": "뱃살",
+   "views": "0.0만",
+   "subs": 0,
+   "rate": "0.00",
+   "base": "0.43",
+   "ratio": "",
+   "judge": "숫자 확정 전"
+  }
+ }
+}
