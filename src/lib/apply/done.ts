@@ -32,6 +32,9 @@ const CSS = `
 #ok .ok-t,#ok .ok-must p,#ok .ok-box p,#ok .ok-gift{text-wrap:balance}
 @media(max-width:350px){#ok .ok-t br,#ok .ok-must p br,#ok .ok-box br{display:none}}
 #ok .ok-gift{margin:18px 0 0;font-size:18px;font-weight:800;line-height:1.5}
+/* 낮은 화면(작은 휴대폰, 주소창이 떠 있을 때)에서도 버튼 두 개가 함께 보이게 간격만 줄임 */
+@media(max-height:830px){#ok{padding:16px 16px 14px}#ok .ok-c{display:none}#ok h2{margin:4px 36px 0;font-size:24px}#ok .ok-t{margin-top:4px;font-size:16px}#ok .ok-must{margin-top:10px;padding:12px}#ok .ok-must b{font-size:20px}#ok .ok-must p,#ok .ok-box p{margin-top:6px;font-size:16px;line-height:1.4}#ok .ok-box{margin-top:10px;padding:12px}#ok .ok-box b{font-size:19px}#ok .ok-go,#ok .ok-room{min-height:52px;margin-top:8px}#ok .ok-gift{margin-top:10px;font-size:16px}}
+@media(max-height:600px){#ok{padding:12px 14px 10px}#ok .ok-must,#ok .ok-box{margin-top:8px;padding:9px 10px}#ok .ok-must b{line-height:1.25}#ok .ok-must .ok-s br,#ok .ok-gift br{display:none}#ok .ok-gift{margin-top:8px;line-height:1.35}}
 #ok a:focus-visible,#ok .ok-x:focus-visible{outline:3px solid #8bb4f5;outline-offset:2px}
 body:has(#ok[open]){overflow:hidden}`;
 
