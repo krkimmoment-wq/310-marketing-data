@@ -15,5 +15,6 @@ export async function GET(req: NextRequest) {
   if (scope) u.searchParams.set("scope", scope);
   const res = NextResponse.redirect(u);
   res.cookies.set("kakao_state", state, { httpOnly: true, secure: true, sameSite: "lax", maxAge: 600, path: "/" });
+  res.cookies.delete("apply_ok"); // 새로 로그인하면 앞사람의 완료 확인표를 지움
   return res;
 }
