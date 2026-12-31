@@ -33,7 +33,7 @@ export const MENUS: MenuDef[] = [
   },
   {
     href: "/manage", num: "⑤", label: "등록·기수 관리", defaultTab: "registrations",
-    tabs: [{ key: "registrations", label: "등록 명단" }, { key: "cohorts", label: "기수 설정" }, { key: "sns", label: "SNS·채널" }],
+    tabs: [{ key: "registrations", label: "등록 명단" }, { key: "cohorts", label: "기수 설정" }, { key: "sns", label: "SNS·채널" }, { key: "live", label: "라이브 신청자" }],
   },
   {
     // 12/15 추가 — 매주 한 판씩 쌓는 「무엇이 결제를 만드는지」 법칙 화면 (화면은 public/dna, 숫자는 public/dna/data.js)
