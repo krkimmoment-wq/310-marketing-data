@@ -35,6 +35,13 @@ const CSS = `
 /* 낮은 화면(작은 휴대폰, 주소창이 떠 있을 때)에서도 버튼 두 개가 함께 보이게 간격만 줄임 */
 @media(max-height:830px){#ok{padding:16px 16px 14px}#ok .ok-c{display:none}#ok h2{margin:4px 36px 0;font-size:24px}#ok .ok-t{margin-top:4px;font-size:16px}#ok .ok-must{margin-top:10px;padding:12px}#ok .ok-must b{font-size:20px}#ok .ok-must p,#ok .ok-box p{margin-top:6px;font-size:16px;line-height:1.4}#ok .ok-box{margin-top:10px;padding:12px}#ok .ok-box b{font-size:19px}#ok .ok-go,#ok .ok-room{min-height:52px;margin-top:8px}#ok .ok-gift{margin-top:10px;font-size:16px}}
 @media(max-height:600px){#ok{padding:12px 14px 10px}#ok .ok-must,#ok .ok-box{margin-top:8px;padding:9px 10px}#ok .ok-must b{line-height:1.25}#ok .ok-must .ok-s br,#ok .ok-gift br{display:none}#ok .ok-gift{margin-top:8px;line-height:1.35}}
+/* 제목 위 「신청됐어요」 한 줄(20px). 그만큼 둘레 여백을 줄여 창 높이는 그대로 */
+#ok.ok-2 h2{margin-top:12px}#ok h2 small{display:block;font-size:17px;line-height:20px;color:var(--blue)}
+#ok.ok-2 .ok-c{width:56px;height:56px}
+@media(max-height:830px){#ok.ok-2{padding-top:8px}#ok.ok-2 h2{margin:0 32px;line-height:26px}#ok.ok-2 .ok-must{margin-top:6px}}
+@media(max-height:600px){#ok.ok-2{padding-top:4px}#ok.ok-2 .ok-must{margin-top:4px}}
+@media(max-width:379px) and (max-height:830px){#ok.ok-2 h2{font-size:22px}}
+@media(max-width:350px){#ok.ok-2 h2{margin-inline:24px;font-size:20px;letter-spacing:-.05em}}
 #ok a:focus-visible,#ok .ok-x:focus-visible{outline:3px solid #8bb4f5;outline-offset:2px}
 body:has(#ok[open]){overflow:hidden}`;
 
@@ -50,10 +57,10 @@ export function doneDialog(state: TicketState) {
   </div>`
     : "";
   return `<style>${CSS}</style>
-<dialog id="ok" aria-labelledby="ok-t">
+<dialog id="ok"${state === "again" ? "" : ' class="ok-2"'} aria-labelledby="ok-t">
   <button class="ok-x" type="button" aria-label="닫기">×</button>
   <div class="ok-c"><svg width="38" height="38" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 29l13 13L46 14" fill="none" stroke="#184A9F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <h2 id="ok-t" tabindex="-1" autofocus>${state === "again" ? DONE.titleAgain : DONE.title}</h2>${first && `\n  <p class="ok-t">${lines(first)}</p>`}
+  <h2 id="ok-t" tabindex="-1" autofocus>${state === "again" ? DONE.titleAgain : `<small>${DONE.done}</small>${DONE.title}`}</h2>${first && `\n  <p class="ok-t">${lines(first)}</p>`}
   <div class="ok-must">
     <b>${lines(must)}</b>
     <p>${lines(add.text)}</p>
